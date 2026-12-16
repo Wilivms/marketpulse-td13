@@ -43,3 +43,9 @@ def test_align_series_keeps_only_common_dates():
 def test_calculate_average_close_known_value():
     prices = [row("2026-09-01", 100.0), row("2026-09-02", 110.0)]
     assert calculate_average_close(prices) == pytest.approx(105.0)
+
+
+def test_align_series_duplicate_date_raises():
+    instrument = [row("2026-09-01", 1.0), row("2026-09-01", 2.0)]
+    with pytest.raises(ValueError):
+        align_series(instrument, [row("2026-09-01", 3.0)])
