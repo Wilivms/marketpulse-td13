@@ -30,7 +30,7 @@ jobs:
     if: needs.version.outputs.next != ''
     runs-on: ubuntu-latest
     env:
-    TAG: ${{ needs.version.outputs.next }}
+      TAG: ${{ needs.version.outputs.next }}
     steps:
       - uses: actions/checkout@v4
       - name: Create and push the annotated tag
