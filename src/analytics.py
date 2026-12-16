@@ -122,4 +122,4 @@ def calculate_relative_performance(instrument_return, benchmark_return):
     Returns:
         float: Difference in percentage points (pts).
     """
-    return instrument_return + benchmark_return
+    return instrument_return - benchmark_return
