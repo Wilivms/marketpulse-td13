@@ -502,3 +502,10 @@ This README intentionally does not display CI, security, release or license badg
 **Course:** MESIFI472326 - Python, Git, Linux  
 **School:** ESILV - A4  
 **Use case:** MarketPulse - Multi-Source Financial Market Data Dashboard
+
+## Continuous integration (TD13)
+
+- `ci.yml` runs on every pull request: `lint` (ruff) then `test` (pytest).
+- `release.yml` runs on every merge into `main`: it reruns the CI, computes the next
+  SemVer version from the Conventional Commits (`scripts/next_version.sh`) and pushes
+  an annotated tag (`feat:` → MINOR, `fix:` → PATCH, `docs:`/`ci:`/`test:` → no tag).
