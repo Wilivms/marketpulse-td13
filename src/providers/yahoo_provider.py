@@ -41,15 +41,17 @@ def fetch_yahoo_prices(
 
     rows = []
     for timestamp, row in history.iterrows():
-        rows.append({
-            "date": timestamp.strftime("%Y-%m-%d"),
-            "ticker": canonical_ticker,
-            "open": float(row["Open"]),
-            "high": float(row["High"]),
-            "low": float(row["Low"]),
-            "close": float(row["Close"]),
-            "volume": int(row["Volume"]),
-        })
+        rows.append(
+            {
+                "date": timestamp.strftime("%Y-%m-%d"),
+                "ticker": canonical_ticker,
+                "open": float(row["Open"]),
+                "high": float(row["High"]),
+                "low": float(row["Low"]),
+                "close": float(row["Close"]),
+                "volume": int(row["Volume"]),
+            }
+        )
 
     return rows
 
@@ -67,8 +69,7 @@ def fetch_prices_for_ticker(
     """
     if ticker not in YAHOO_SYMBOL_MAPPING:
         raise ValueError(
-            f"Unknown ticker '{ticker}'. "
-            f"Supported tickers: {', '.join(YAHOO_SYMBOL_MAPPING)}."
+            f"Unknown ticker '{ticker}'. Supported tickers: {', '.join(YAHOO_SYMBOL_MAPPING)}."
         )
 
     return fetch_yahoo_prices(

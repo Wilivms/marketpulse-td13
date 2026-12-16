@@ -99,11 +99,13 @@ def calculate_base_100(prices):
 
     result = []
     for row in prices:
-        result.append({
-            "date": row["date"],
-            "ticker": row["ticker"],
-            "value": (float(row["close"]) / first_close) * 100.0,
-        })
+        result.append(
+            {
+                "date": row["date"],
+                "ticker": row["ticker"],
+                "value": (float(row["close"]) / first_close) * 100.0,
+            }
+        )
     return result
 
 

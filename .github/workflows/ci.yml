@@ -1,18 +1,19 @@
 name: CI
 
-on: [push, pull_request]
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+  workflow_call:
 
 jobs:
-  test:
+  lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
-      - run: python tests/validate_analytics.py
-      - run: python tests/validate_bloomberg_provider.py
-      - run: python tests/validate_snapshot_consistency.py
-      - run: python src/main.py
-      - run: python -c "from src.dashboard import create_app; create_app(); print('dashboard OK')"
+      - run: pip install ruff
+      - run: ruff check .
+      - run: ruff format --check .

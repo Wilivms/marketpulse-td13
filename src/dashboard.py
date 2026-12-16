@@ -4,8 +4,8 @@ Run from the repository root:  python src/dashboard.py
 Then open http://127.0.0.1:8050
 """
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 if str(ROOT_DIR) not in sys.path:
@@ -15,7 +15,6 @@ import plotly.graph_objects as go  # noqa: E402
 from dash import Dash, Input, Output, dcc, html  # noqa: E402
 
 from src.main import build_market_snapshot  # noqa: E402
-
 
 THEMES = {
     "dark": {
@@ -61,8 +60,6 @@ THEMES = {
 }
 
 
-
-
 def create_base_100_figure(snapshot, is_dark=True, show_benchmark=True):
     """
     Generate the Base 100 comparative chart for instrument and benchmark.
@@ -94,25 +91,29 @@ def create_base_100_figure(snapshot, is_dark=True, show_benchmark=True):
     line_ref_color = "#64748b" if is_dark else "#94a3b8"
 
     # Instrument line
-    fig.add_trace(go.Scatter(
-        x=dates,
-        y=inst_values,
-        mode="lines+markers",
-        name=f"{inst_ticker} ({inst_name})",
-        line=dict(color=inst_color, width=3),
-        marker=dict(size=6, color=inst_color),
-    ))
+    fig.add_trace(
+        go.Scatter(
+            x=dates,
+            y=inst_values,
+            mode="lines+markers",
+            name=f"{inst_ticker} ({inst_name})",
+            line=dict(color=inst_color, width=3),
+            marker=dict(size=6, color=inst_color),
+        )
+    )
 
     # Benchmark line
     if show_benchmark:
-        fig.add_trace(go.Scatter(
-            x=dates,
-            y=bm_values,
-            mode="lines+markers",
-            name=f"{bm_ticker} ({bm_name})",
-            line=dict(color=bm_color, width=2, dash="dash"),
-            marker=dict(size=5, color=bm_color),
-        ))
+        fig.add_trace(
+            go.Scatter(
+                x=dates,
+                y=bm_values,
+                mode="lines+markers",
+                name=f"{bm_ticker} ({bm_name})",
+                line=dict(color=bm_color, width=2, dash="dash"),
+                marker=dict(size=5, color=bm_color),
+            )
+        )
 
     # Base 100 Reference Line
     fig.add_hline(
@@ -133,7 +134,9 @@ def create_base_100_figure(snapshot, is_dark=True, show_benchmark=True):
     fig.update_layout(
         title=dict(
             text="Normalized Relative Performance (Base 100)",
-            font=dict(size=18, color=text_color, family="Segoe UI, Inter, -apple-system, sans-serif"),
+            font=dict(
+                size=18, color=text_color, family="Segoe UI, Inter, -apple-system, sans-serif"
+            ),
         ),
         xaxis=dict(
             title="Trading Date",
@@ -168,8 +171,6 @@ def create_base_100_figure(snapshot, is_dark=True, show_benchmark=True):
     return fig
 
 
-
-
 def render_header(snapshot, is_dark):
     t = THEMES["dark" if is_dark else "light"]
     return html.Div(
@@ -187,11 +188,21 @@ def render_header(snapshot, is_dark):
             html.Div(
                 children=[
                     html.Div(
-                        style={"display": "flex", "alignItems": "center", "gap": "12px", "marginBottom": "8px"},
+                        style={
+                            "display": "flex",
+                            "alignItems": "center",
+                            "gap": "12px",
+                            "marginBottom": "8px",
+                        },
                         children=[
                             html.H1(
                                 "MarketPulse Dashboard",
-                                style={"margin": "0", "color": t["text_primary"], "fontSize": "28px", "fontWeight": "800"},
+                                style={
+                                    "margin": "0",
+                                    "color": t["text_primary"],
+                                    "fontSize": "28px",
+                                    "fontWeight": "800",
+                                },
                             ),
                             html.Span(
                                 "CONNECTED",
@@ -209,7 +220,13 @@ def render_header(snapshot, is_dark):
                         ],
                     ),
                     html.Div(
-                        style={"display": "flex", "gap": "20px", "color": t["text_secondary"], "fontSize": "14px", "flexWrap": "wrap"},
+                        style={
+                            "display": "flex",
+                            "gap": "20px",
+                            "color": t["text_secondary"],
+                            "fontSize": "14px",
+                            "flexWrap": "wrap",
+                        },
                         children=[
                             html.Span(f"Provider: {snapshot['provider']}"),
                             html.Span(f"Lookback: {snapshot['lookback']}"),
@@ -284,60 +301,128 @@ def render_kpis(snapshot, is_dark):
             html.Div(
                 style={**card_common, "borderLeft": f"5px solid {inst_color}"},
                 children=[
-                    html.Div("SELECTED INSTRUMENT", style={"fontSize": "12px", "color": t["text_secondary"], "fontWeight": "700", "letterSpacing": "0.5px"}),
-                    html.H3(f"{snapshot['instrument']['ticker']} - {snapshot['instrument']['name']}", style={"margin": "8px 0 14px 0", "color": t["text_primary"], "fontSize": "18px"}),
+                    html.Div(
+                        "SELECTED INSTRUMENT",
+                        style={
+                            "fontSize": "12px",
+                            "color": t["text_secondary"],
+                            "fontWeight": "700",
+                            "letterSpacing": "0.5px",
+                        },
+                    ),
+                    html.H3(
+                        f"{snapshot['instrument']['ticker']} - {snapshot['instrument']['name']}",
+                        style={
+                            "margin": "8px 0 14px 0",
+                            "color": t["text_primary"],
+                            "fontSize": "18px",
+                        },
+                    ),
                     html.Div(
                         f"{inst_return:+.2f}%",
                         style={"fontSize": "32px", "fontWeight": "800", "color": inst_color},
                     ),
-                    html.Div("Period return", style={"fontSize": "12px", "color": t["text_muted"], "marginTop": "4px"}),
+                    html.Div(
+                        "Period return",
+                        style={"fontSize": "12px", "color": t["text_muted"], "marginTop": "4px"},
+                    ),
                 ],
             ),
-
             # KPI Benchmark
             html.Div(
                 style={**card_common, "borderLeft": f"5px solid {bm_color}"},
                 children=[
-                    html.Div("BENCHMARK INDEX", style={"fontSize": "12px", "color": t["text_secondary"], "fontWeight": "700", "letterSpacing": "0.5px"}),
-                    html.H3(f"{snapshot['benchmark']['ticker']} - {snapshot['benchmark']['name']}", style={"margin": "8px 0 14px 0", "color": t["text_primary"], "fontSize": "18px"}),
+                    html.Div(
+                        "BENCHMARK INDEX",
+                        style={
+                            "fontSize": "12px",
+                            "color": t["text_secondary"],
+                            "fontWeight": "700",
+                            "letterSpacing": "0.5px",
+                        },
+                    ),
+                    html.H3(
+                        f"{snapshot['benchmark']['ticker']} - {snapshot['benchmark']['name']}",
+                        style={
+                            "margin": "8px 0 14px 0",
+                            "color": t["text_primary"],
+                            "fontSize": "18px",
+                        },
+                    ),
                     html.Div(
                         f"{bm_return:+.2f}%",
                         style={"fontSize": "32px", "fontWeight": "800", "color": bm_color},
                     ),
-                    html.Div("Period return", style={"fontSize": "12px", "color": t["text_muted"], "marginTop": "4px"}),
+                    html.Div(
+                        "Period return",
+                        style={"fontSize": "12px", "color": t["text_muted"], "marginTop": "4px"},
+                    ),
                 ],
             ),
-
             # KPI Relative Performance
             html.Div(
                 style={**card_common, "borderLeft": f"5px solid {rel_color}"},
                 children=[
-                    html.Div("RELATIVE PERFORMANCE", style={"fontSize": "12px", "color": t["text_secondary"], "fontWeight": "700", "letterSpacing": "0.5px"}),
-                    html.H3(f"{snapshot['instrument']['ticker']} vs {snapshot['benchmark']['ticker']}", style={"margin": "8px 0 14px 0", "color": t["text_primary"], "fontSize": "18px"}),
+                    html.Div(
+                        "RELATIVE PERFORMANCE",
+                        style={
+                            "fontSize": "12px",
+                            "color": t["text_secondary"],
+                            "fontWeight": "700",
+                            "letterSpacing": "0.5px",
+                        },
+                    ),
+                    html.H3(
+                        f"{snapshot['instrument']['ticker']} vs {snapshot['benchmark']['ticker']}",
+                        style={
+                            "margin": "8px 0 14px 0",
+                            "color": t["text_primary"],
+                            "fontSize": "18px",
+                        },
+                    ),
                     html.Div(
                         f"{rel_perf:+.2f} pts",
                         style={"fontSize": "32px", "fontWeight": "800", "color": rel_color},
                     ),
-                    html.Div("Arithmetic difference (percentage points)", style={"fontSize": "12px", "color": t["text_muted"], "marginTop": "4px"}),
+                    html.Div(
+                        "Arithmetic difference (percentage points)",
+                        style={"fontSize": "12px", "color": t["text_muted"], "marginTop": "4px"},
+                    ),
                 ],
             ),
-
             # KPI Observed period
             html.Div(
                 style={**card_common, "borderLeft": f"5px solid {period_color}"},
                 children=[
-                    html.Div("OBSERVED PERIOD", style={"fontSize": "12px", "color": t["text_secondary"], "fontWeight": "700", "letterSpacing": "0.5px"}),
-                    html.H3(f"{first_date} → {last_date}", style={"margin": "8px 0 14px 0", "color": t["text_primary"], "fontSize": "18px"}),
+                    html.Div(
+                        "OBSERVED PERIOD",
+                        style={
+                            "fontSize": "12px",
+                            "color": t["text_secondary"],
+                            "fontWeight": "700",
+                            "letterSpacing": "0.5px",
+                        },
+                    ),
+                    html.H3(
+                        f"{first_date} → {last_date}",
+                        style={
+                            "margin": "8px 0 14px 0",
+                            "color": t["text_primary"],
+                            "fontSize": "18px",
+                        },
+                    ),
                     html.Div(
                         f"{nb_dates}",
                         style={"fontSize": "32px", "fontWeight": "800", "color": period_color},
                     ),
-                    html.Div("Common trading dates", style={"fontSize": "12px", "color": t["text_muted"], "marginTop": "4px"}),
+                    html.Div(
+                        "Common trading dates",
+                        style={"fontSize": "12px", "color": t["text_muted"], "marginTop": "4px"},
+                    ),
                 ],
             ),
         ],
     )
-
 
 
 def create_app():
@@ -424,7 +509,7 @@ def create_app():
         prevent_initial_call=True,
     )
     def update_dashboard(n_clicks, selected_values):
-        is_dark = (n_clicks % 2 == 1)
+        is_dark = n_clicks % 2 == 1
         show_benchmark = "benchmark" in (selected_values or [])
         t = THEMES["dark" if is_dark else "light"]
 
