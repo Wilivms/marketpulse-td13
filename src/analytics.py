@@ -123,3 +123,21 @@ def calculate_relative_performance(instrument_return, benchmark_return):
         float: Difference in percentage points (pts).
     """
     return instrument_return - benchmark_return
+
+
+def calculate_average_close(prices):
+    """
+    Calculate the average closing price over the observed period.
+
+    Args:
+        prices (list): List of canonical observations.
+
+    Returns:
+        float: Arithmetic mean of the close values.
+
+    Raises:
+        ValueError: If the series is empty.
+    """
+    if not prices:
+        raise ValueError("Cannot compute an average on an empty series.")
+    return sum(float(row["close"]) for row in prices) / len(prices)

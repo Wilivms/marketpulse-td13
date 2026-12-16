@@ -2,6 +2,7 @@ import pytest
 
 from src.analytics import (
     align_series,
+    calculate_average_close,
     calculate_base_100,
     calculate_period_return,
     calculate_relative_performance,
@@ -37,3 +38,8 @@ def test_align_series_keeps_only_common_dates():
     aligned_instrument, aligned_benchmark = align_series(instrument, benchmark)
     assert [r["date"] for r in aligned_instrument] == ["2026-09-02"]
     assert [r["date"] for r in aligned_benchmark] == ["2026-09-02"]
+
+
+def test_calculate_average_close_known_value():
+    prices = [row("2026-09-01", 100.0), row("2026-09-02", 110.0)]
+    assert calculate_average_close(prices) == pytest.approx(105.0)
