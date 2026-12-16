@@ -36,7 +36,7 @@ next_version() {
 
 main() {
   local last type next
-  lat=$(last_tag)
+  last=$(last_tag)
   type=$(commits_since "$last" | bump_type)
   if [ "$type" = none ]; then
     echo "Aucun commit feat/fix depuis $last : pas de release."
