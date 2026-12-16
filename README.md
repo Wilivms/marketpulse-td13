@@ -509,3 +509,12 @@ This README intentionally does not display CI, security, release or license badg
 - `release.yml` runs on every merge into `main`: it reruns the CI, computes the next
   SemVer version from the Conventional Commits (`scripts/next_version.sh`) and pushes
   an annotated tag (`feat:` → MINOR, `fix:` → PATCH, `docs:`/`ci:`/`test:` → no tag).
+
+## TD13 - Answers
+
+1. **Why `ruff format --check .` and not `ruff format .`?** La CI doit vérifier, pas modifier. `ruff format .` réécrirait les fichiers dans la machine de la CI, puis ces changements seraient perdus, et le job passerait toujours au vert. `--check` échoue si le code n'est pas formaté : c'est au développeur de lancer `ruff format .` en local et de commiter.
+2. **`def check_result():` with a green CI, why is it a problem?** pytest ne collecte que les fonctions dont le nom commence par `test_`. Cette fonction n'est donc jamais exécutée : la CI est verte alors que rien n'est testé, ce qui donne une fausse impression de sécurité.
+3. **Why `fetch-depth: 0` in the `version` job?** Par défaut, `actions/checkout` ne récupère que le dernier commit, sans les tags. Le script a besoin de tout l'historique et des tags (`git describe`, `git log <tag>..HEAD`) pour trouver la on et les commits depuis celle-ci. Sinon, il recalculerait `v0.1.0` à chaque fois. Les jobs de CI n'analysent que le code actuel, le dernier commit leur suffit.
+4. **Why does `release.yml` call `ci.yml` with `uses:`?** Pour garantir l'ordre : le tag n'est créé que si lint et test sont verts sur `main`, grâce à `needs: ci`. Si `ci.yml` tournait aussi seul sur `main`, la CI s'exécuterait deux fois et le tag ne dépendrait pas de son résultat. On garde aussi une seule définition de la CI, réutilisée, sans duplication.
+
+Lint rule seen when the lint job was broken on purpose (PR #1): **F401** (unused import `os`).
