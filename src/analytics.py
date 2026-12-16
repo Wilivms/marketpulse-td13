@@ -21,7 +21,12 @@ def index_by_date(prices):
     Returns:
         dict: Mapping of {date: observation_dict}.
     """
-    return {row["date"]: row for row in prices}
+    indexed = {}
+    for row in prices:
+        if row["date"] in indexed:
+            raise ValueError(f"Duplicate observation date: {row['date']}")
+        indexed[row["date"]] = row
+    return indexed
 
 
 def align_series(instrument_prices, benchmark_prices):
