@@ -17,7 +17,7 @@ from analytics import (
 def make_series(ticker, dates, closes):
     return [
         {"date": d, "ticker": ticker, "open": c, "high": c, "low": c, "close": c, "volume": 0}
-        for d, c in zip(dates, closes)
+        for d, c in zip(dates, closes, strict=False)
     ]
 
 
@@ -33,13 +33,15 @@ assert math.isclose(benchmark_return, 10.0)
 
 # 2. Base 100 : 100, 110, 121
 base_100 = [row["value"] for row in calculate_base_100(instrument)]
-assert all(math.isclose(a, b) for a, b in zip(base_100, [100.0, 110.0, 121.0]))
+assert all(math.isclose(a, b) for a, b in zip(base_100, [100.0, 110.0, 121.0], strict=False))
 
 # 3. Performance relative : 21 - 10 = 11 points
 assert math.isclose(calculate_relative_performance(instrument_return, benchmark_return), 11.0)
 
 # 4. align_series avec des dates différentes (seules 01-03 et 01-04 sont communes)
-other_benchmark = make_series("SP500", ["2026-01-03", "2026-01-04", "2026-01-05"], [210.0, 220.0, 230.0])
+other_benchmark = make_series(
+    "SP500", ["2026-01-03", "2026-01-04", "2026-01-05"], [210.0, 220.0, 230.0]
+)
 aligned_instrument, aligned_benchmark = align_series(instrument, other_benchmark)
 assert [r["date"] for r in aligned_instrument] == ["2026-01-03", "2026-01-04"]
 assert [r["date"] for r in aligned_benchmark] == ["2026-01-03", "2026-01-04"]

@@ -44,9 +44,11 @@ assert isclose(benchmark[-1]["value"] - 100.0, snapshot["benchmark_return"], abs
 fig = create_base_100_figure(snapshot, is_dark=True)
 assert len(fig.data) == 2
 
-for trace, series in zip(fig.data, (instrument, benchmark)):
+for trace, series in zip(fig.data, (instrument, benchmark), strict=False):
     assert list(trace.x) == [row["date"] for row in series]
     assert len(trace.y) == len(series)
-    assert all(isclose(y, row["value"], abs_tol=TOL) for y, row in zip(trace.y, series))
+    assert all(
+        isclose(y, row["value"], abs_tol=TOL) for y, row in zip(trace.y, series, strict=False)
+    )
 
 print("Tous les tests TD12 de cohérence CLI / Dash ont réussi.")

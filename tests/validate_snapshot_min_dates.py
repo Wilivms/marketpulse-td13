@@ -16,8 +16,13 @@ import src.main as main  # noqa: E402
 
 def fake_row(ticker, date, close):
     return {
-        "date": date, "ticker": ticker,
-        "open": close, "high": close, "low": close, "close": close, "volume": 1000,
+        "date": date,
+        "ticker": ticker,
+        "open": close,
+        "high": close,
+        "low": close,
+        "close": close,
+        "volume": 1000,
     }
 
 
@@ -57,9 +62,16 @@ snapshot = snapshot_from(
     [fake_row("SP500", "2026-11-18", 200.0), fake_row("SP500", "2026-11-19", 210.0)],
 )
 expected_keys = {
-    "provider", "lookback", "interval", "instrument", "benchmark",
-    "instrument_return", "benchmark_return", "relative_performance",
-    "instrument_base_100", "benchmark_base_100",
+    "provider",
+    "lookback",
+    "interval",
+    "instrument",
+    "benchmark",
+    "instrument_return",
+    "benchmark_return",
+    "relative_performance",
+    "instrument_base_100",
+    "benchmark_base_100",
 }
 assert set(snapshot) == expected_keys
 assert len(snapshot["instrument_base_100"]) == 2

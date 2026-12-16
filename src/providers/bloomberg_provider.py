@@ -1,5 +1,5 @@
-from pathlib import Path
 import json
+from pathlib import Path
 
 # Robust path resolution to the approved reference sample
 CANDIDATE_PATHS = [
@@ -35,9 +35,7 @@ def find_reference_series(payload, provider_identifier):
         if series.get("provider_identifier") == provider_identifier:
             return series
 
-    raise ValueError(
-        f"Approved Bloomberg series not found for identifier: {provider_identifier}"
-    )
+    raise ValueError(f"Approved Bloomberg series not found for identifier: {provider_identifier}")
 
 
 def validate_reference_series(series):
@@ -54,8 +52,12 @@ def validate_reference_series(series):
         raise ValueError("Bloomberg observations must be a non-empty list.")
 
     required = {
-        "observation_date", "open_value", "high_value",
-        "low_value", "close_value", "volume_value",
+        "observation_date",
+        "open_value",
+        "high_value",
+        "low_value",
+        "close_value",
+        "volume_value",
     }
     seen = set()
     for index, obs in enumerate(observations, start=1):
@@ -75,10 +77,10 @@ def validate_reference_series(series):
 def normalize_reference_series(series):
     """
     Normalize an approved reference series into canonical MarketPulse rows.
-    
+
     Args:
         series (dict): Dictionary with 'canonical_ticker' and 'observations'.
-        
+
     Returns:
         list: Canonical MarketPulse observations.
     """
@@ -87,15 +89,17 @@ def normalize_reference_series(series):
     rows = []
 
     for obs in series["observations"]:
-        rows.append({
-            "date": obs["observation_date"],
-            "ticker": canonical_ticker,
-            "open": float(obs["open_value"]),
-            "high": float(obs["high_value"]),
-            "low": float(obs["low_value"]),
-            "close": float(obs["close_value"]),
-            "volume": int(obs["volume_value"]),
-        })
+        rows.append(
+            {
+                "date": obs["observation_date"],
+                "ticker": canonical_ticker,
+                "open": float(obs["open_value"]),
+                "high": float(obs["high_value"]),
+                "low": float(obs["low_value"]),
+                "close": float(obs["close_value"]),
+                "volume": int(obs["volume_value"]),
+            }
+        )
 
     return rows
 
@@ -122,7 +126,7 @@ def fetch_bloomberg_prices(ticker, mode="APPROVED_SAMPLE"):
     """
     if ticker not in BLOOMBERG_IDENTIFIERS:
         raise KeyError(f"Unknown canonical ticker for Bloomberg provider: {ticker}")
-        
+
     provider_id = BLOOMBERG_IDENTIFIERS[ticker]
 
     if mode == "APPROVED_SAMPLE":

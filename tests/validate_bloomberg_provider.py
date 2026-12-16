@@ -29,14 +29,18 @@ def expect_value_error(series, label):
 def fake_observation(date="2026-11-18"):
     return {
         "observation_date": date,
-        "open_value": "100.0", "high_value": "112.0",
-        "low_value": "99.0", "close_value": "110.0",
+        "open_value": "100.0",
+        "high_value": "112.0",
+        "low_value": "99.0",
+        "close_value": "110.0",
         "volume_value": "1500",
     }
 
 
 # 1. Observation complète (données fictives) -> liste canonique valide
-rows = normalize_reference_series({"canonical_ticker": "AAPL", "observations": [fake_observation()]})
+rows = normalize_reference_series(
+    {"canonical_ticker": "AAPL", "observations": [fake_observation()]}
+)
 assert len(rows) == 1
 assert set(rows[0]) == {"date", "ticker", "open", "high", "low", "close", "volume"}
 assert rows[0]["ticker"] == "AAPL"
@@ -68,7 +72,9 @@ assert all(row["ticker"] == "AAPL" for row in aapl)
 assert all(row["ticker"] == "SP500" for row in sp500)
 
 # 6. Comparaison effective avec le fichier expected
-expected = json.loads((ROOT / "data/sample/bloomberg_reference_expected.json").read_text(encoding="utf-8"))
+expected = json.loads(
+    (ROOT / "data/sample/bloomberg_reference_expected.json").read_text(encoding="utf-8")
+)
 assert aapl + sp500 == expected["rows"], "Les lignes normalisées diffèrent du fichier expected"
 
 # 7. LIVE n'est pas simulé
